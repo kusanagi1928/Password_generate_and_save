@@ -23,6 +23,20 @@ namespace Password_generate_and_save
             return result;
         }
 
-        
+        internal static string GenerateAlphanumericPasscode(int length = 6)
+        {
+            if (length <= 0) return ""; // エラー回避
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+            StringBuilder result = new StringBuilder(length); // パフォーマンス向上のためStringBuilderを使用
+            //StringBilderは可変長の文字列を効率的に構築するためのクラスで、文字列の連結が多い場合にパフォーマンスが向上する
+            for (int i = 0; i < length; i++)
+            {
+                int index = RandomNumberGenerator.GetInt32(0, chars.Length);
+                result.Append(chars[index]); //StringBuilderのAppendメソッドは、指定された文字をStringBuilderの末尾に追加するためのメソッドで、文字列の連結を効率的に行うことができる
+            }
+            return result.ToString();
         }
+
+    }
 }

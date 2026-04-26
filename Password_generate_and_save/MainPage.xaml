@@ -28,9 +28,19 @@
                     </VerticalStackLayout>
                     <Entry Text="{Binding MemoInput}" Placeholder="何用のパスコード？" BackgroundColor="White" TextColor="#202124" />
 
-                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
                         <Button Grid.Column="0" Text="生成" Command="{Binding GenerateCommand}" BackgroundColor="#1A73E8" TextColor="White" CornerRadius="24" />
-                        <Button Grid.Column="1" Text="保存" Command="{Binding SaveCommand}" BackgroundColor="#1E8E3E" TextColor="White" CornerRadius="24" />
+                        <Button Grid.Column="0" Text="数字生成" 
+                                Command="{Binding GenerateNumericCommand}" 
+                                BackgroundColor="#1A73E8" TextColor="White" CornerRadius="24" />
+
+                        <Button Grid.Column="1" Text="英数字生成" 
+                                Command="{Binding GenerateComplexCommand}" 
+                                BackgroundColor="#673AB7" TextColor="White" CornerRadius="24" />
+                        
+                        <Button Grid.Column="2" Text="保存" 
+                                Command="{Binding SaveCommand}" 
+                                BackgroundColor="#1E8E3E" TextColor="White" CornerRadius="24" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>

@@ -50,15 +50,21 @@ namespace Password_generate_and_save
         }
 
         // ICommandはインターフェース　Viewのボタンと関数を結びつける役割を持つ
-        public ICommand GenerateCommand { get; }
+        public ICommand GenerateNumericCommand { get; }
+        public ICommand GenerateComplexCommand { get; }
         public ICommand SaveCommand { get; }
         public ICommand LoadCommand { get; }
         public ICommand DeleteCommand { get; }
         public ICommand ToggleVisibilityCommand { get; }
 
-        private void Generatepasscode()
+        private void GenerateNumeric()
         {
             CurrentPasscode = PasscodeGenerator.GenerateNumericPasscode(PasscodeLength);
+        }
+
+        private void GenerateComplex()
+        {
+            CurrentPasscode = PasscodeGenerator.GenerateAlphanumericPasscode(PasscodeLength);
         }
 
         private async void SavePasscode()
@@ -105,7 +111,8 @@ namespace Password_generate_and_save
 
         public MainPageViewModel()
         {
-            GenerateCommand = new Command(Generatepasscode);
+            GenerateNumericCommand = new Command(GenerateNumeric);
+            GenerateComplexCommand = new Command(GenerateComplex);
             SaveCommand = new Command(SavePasscode);
             LoadCommand = new Command(LoadData);
             DeleteCommand = new Command<PasscodeItem>(DeletePasscode);
