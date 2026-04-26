@@ -54,6 +54,7 @@ namespace Password_generate_and_save
         public ICommand SaveCommand { get; }
         public ICommand LoadCommand { get; }
         public ICommand DeleteCommand { get; }
+        public ICommand ToggleVisibilityCommand { get; }
 
         private void Generatepasscode()
         {
@@ -94,12 +95,21 @@ namespace Password_generate_and_save
             }
         }
 
+        private void ToggleVisibility(PasscodeItem item)
+        {
+            if (item != null)
+            {
+                item.IsVisible = !item.IsVisible;
+            }
+        }
+
         public MainPageViewModel()
         {
             GenerateCommand = new Command(Generatepasscode);
             SaveCommand = new Command(SavePasscode);
             LoadCommand = new Command(LoadData);
             DeleteCommand = new Command<PasscodeItem>(DeletePasscode);
+            ToggleVisibilityCommand = new Command<PasscodeItem>(ToggleVisibility);
 
             //起動時に保存したパスワードリストを読み込み
             LoadData();
