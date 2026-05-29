@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+//using AuthenticationServices;
 
 
 namespace Password_generate_and_save
@@ -42,6 +43,34 @@ namespace Password_generate_and_save
             set { _passcodeLength=value; OnPropertyChanged(); }
         }
 
+        private bool useNumbers = true;
+        public bool UseNumbers
+        {
+            get => useNumbers;
+            set { useNumbers = value; OnPropertyChanged(); }
+        }
+
+        private bool useUppercase = true;
+        public bool UseUppercase
+        {
+            get => useUppercase;
+            set { useUppercase = value; OnPropertyChanged(); }
+        }
+
+        private bool useLowercase = true;
+        public bool UseLowercase
+        {
+            get => useLowercase;
+            set { useLowercase = value; OnPropertyChanged(); }
+        }
+
+        private bool useSymbols = true;
+        public bool UseSymbols
+        {
+            get => useSymbols;
+            set { useSymbols = value; OnPropertyChanged(); }
+        }
+
         private string _memoInput = "";
         public string MemoInput
         {
@@ -50,13 +79,20 @@ namespace Password_generate_and_save
         }
 
         // ICommandはインターフェース　Viewのボタンと関数を結びつける役割を持つ
+        /*数字パスワード生成と文字パスワード生成と記号入りごちゃまぜパスワード生成のコマンドを定義してた部分　全部入り一括生成コマンドが使えなくなったらコメントアウトを外してね*/
+        /*
         public ICommand GenerateNumericCommand { get; }
         public ICommand GenerateComplexCommand { get; }
+        public ICommand GenerateWithSymbolCommand { get; }
+        */
+
+        public ICommand GenerateCommand { get; }
         public ICommand SaveCommand { get; }
         public ICommand LoadCommand { get; }
         public ICommand DeleteCommand { get; }
         public ICommand ToggleVisibilityCommand { get; }
-
+        
+        /*
         private void GenerateNumeric()
         {
             CurrentPasscode = PasscodeGenerator.GenerateNumericPasscode(PasscodeLength);
@@ -65,6 +101,23 @@ namespace Password_generate_and_save
         private void GenerateComplex()
         {
             CurrentPasscode = PasscodeGenerator.GenerateAlphanumericPasscode(PasscodeLength);
+        }
+
+        private void GenerateWithSymbol()
+        {
+            CurrentPasscode = PasscodeGenerator.GeneratePasscodeWithSynbols(PasscodeLength);
+        }
+        */
+
+        private void GeneratePasscode()
+        {
+            CurrentPasscode = PasscodeGenerator.GenerateCustomPasscode(
+                PasscodeLength,
+                UseNumbers,
+                UseLowercase,
+                UseUppercase,
+                UseSymbols
+                );
         }
 
         private async void SavePasscode()
@@ -111,8 +164,12 @@ namespace Password_generate_and_save
 
         public MainPageViewModel()
         {
+            /*
             GenerateNumericCommand = new Command(GenerateNumeric);
             GenerateComplexCommand = new Command(GenerateComplex);
+            GenerateWithSymbolCommand = new Command(GenerateWithSymbol);
+            */
+            GenerateCommand = new Command(GeneratePasscode);
             SaveCommand = new Command(SavePasscode);
             LoadCommand = new Command(LoadData);
             DeleteCommand = new Command<PasscodeItem>(DeletePasscode);

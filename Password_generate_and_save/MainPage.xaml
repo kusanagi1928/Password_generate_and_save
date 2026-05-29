@@ -26,21 +26,42 @@
                         <Slider Minimum="4" Maximum="32" Value="{Binding PasscodeLength}" 
             MinimumTrackColor="#1A73E8" MaximumTrackColor="#DADCE0" ThumbColor="#1A73E8" />
                     </VerticalStackLayout>
+                    <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="15" RowSpacing="10" Margin="0,0,0,15">
+
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                            <CheckBox IsChecked="{Binding UseUppercase}" Color="#1A73E8" />
+                            <Label Text="大文字 (ABC)" VerticalOptions="Center" TextColor="#202124" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="5">
+                            <CheckBox IsChecked="{Binding UseLowercase}" Color="#1A73E8" />
+                            <Label Text="小文字 (abc)" VerticalOptions="Center" TextColor="#202124" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="5">
+                            <CheckBox IsChecked="{Binding UseNumbers}" Color="#1A73E8" />
+                            <Label Text="数字 (123)" VerticalOptions="Center" TextColor="#202124" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                            <CheckBox IsChecked="{Binding UseSymbols}" Color="#1A73E8" />
+                            <Label Text="記号 (!@#)" VerticalOptions="Center" TextColor="#202124" />
+                        </HorizontalStackLayout>
+
+                    </Grid>
+
                     <Entry Text="{Binding MemoInput}" Placeholder="何用のパスコード？" BackgroundColor="White" TextColor="#202124" />
 
-                    <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
-                        <Button Grid.Column="0" Text="生成" Command="{Binding GenerateCommand}" BackgroundColor="#1A73E8" TextColor="White" CornerRadius="24" />
-                        <Button Grid.Column="0" Text="数字生成" 
-                                Command="{Binding GenerateNumericCommand}" 
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,10,0,0">
+
+                        <Button Grid.Column="0" Text="パスワード生成" 
+                                Command="{Binding GenerateCommand}" 
                                 BackgroundColor="#1A73E8" TextColor="White" CornerRadius="24" />
 
-                        <Button Grid.Column="1" Text="英数字生成" 
-                                Command="{Binding GenerateComplexCommand}" 
-                                BackgroundColor="#673AB7" TextColor="White" CornerRadius="24" />
-                        
-                        <Button Grid.Column="2" Text="保存" 
+                        <Button Grid.Column="1" Text="保存" 
                                 Command="{Binding SaveCommand}" 
                                 BackgroundColor="#1E8E3E" TextColor="White" CornerRadius="24" />
+
                     </Grid>
                 </VerticalStackLayout>
             </Border>
